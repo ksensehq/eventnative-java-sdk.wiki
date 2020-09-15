@@ -10,10 +10,32 @@ signing.password=[gpg_password]
 
 And add a secret gpg key to the ~/.gnupg directory.
 
-Update version at build.gradle to the desired one, for example, `version '0.1'`
+gradle.properties contains the current version that would be released.
 
 After configuration, navigate to _eventnative-java-sdk_ directory and execute 
 `./gradlew uploadArchive`. This step uploads the archive to the staging repository. If everything was configured correctly, you will see _Build Successful_ message.
+
+After that, run `./gradlew release` - that would create a new tag and increments version to the next release. The plugin asks you about the current release version (press Enter), future version (if the one plugin provides is incorrect - set one manually). 
+
+<pre>
+$ ./gradlew release
+
+> Task :eventnative-java-sdk:confirmReleaseVersion
+
+??> This release version: [0.1]  (WAITING FOR INPUT BELOW)
+<=====--------> 40% EXECUTING [17s]
+
+> Task :eventnative-java-sdk:updateVersion
+
+??> Enter the next version (current one released as [0.1]): [0.2]  (WAITING FOR INPUT BELOW)
+<===========--> 90% EXECUTING [33s]
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.
+Use '--warning-mode all' to show the individual deprecation warnings.
+See https://docs.gradle.org/6.6.1/userguide/command_line_interface.html#sec:command_line_warnings
+
+BUILD SUCCESSFUL in 38s
+</pre>
 
 After that wait a little bit (about 5 minutes) and check [staging repository](https://oss.sonatype.org/#nexus-search;quick~orgeventnative ).
 
